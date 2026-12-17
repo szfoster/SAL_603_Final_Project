@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-League Performance &amp; Consistency Analysis — SAL 603</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #16181d;
+    --muted: #5c6370;
+    --line: #e3e6ea;
+    --accent: #1f4e79;
+    --card: #f7f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #e8eaed;
+      --muted: #9aa2ad;
+      --line: #2a2e35;
+      --accent: #7fb0e0;
+      --card: #1b1e24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 96px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 40px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); font-weight: 600; margin: 44px 0 14px;
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 100px; padding: 3px 11px;
+  }
+  .files { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .file {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 13px 16px; border-bottom: 1px solid var(--line);
+  }
+  .file:last-child { border-bottom: 0; }
+  .file span { color: var(--muted); font-size: 13px; text-align: right; }
+  .file a { font-weight: 500; }
+  .deck {
+    width: 100%; height: 560px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card);
+  }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; font-size: 14px; color: var(--muted); margin: 0 0 14px;
+  }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Multi-League Performance &amp; Consistency Analysis</h1>
+    <p class="sub">SAL 603 Final Project · M.S. Sports Data Analytics, Syracuse University</p>
+    <div class="meta">
+      <span class="tag">Python</span>
+      <span class="tag">Borda scoring</span>
+      <span class="tag">NFL · NBA · MLB · NHL · EPL</span>
+      <span class="tag">Five seasons</span>
+    </div>
+  </header>
+
+  <h2>Question</h2>
+  <p>Whether team success tracks peak single-season output or sustained consistency across seasons, and which offensive and defensive metrics correlate most strongly with win percentage.</p>
+
+  <h2>Method</h2>
+  <ul>
+    <li>Borda scoring applied to offensive and defensive metrics within each league-season, producing a composite Borda score per team-season.</li>
+    <li>Cross-season aggregation by team: mean composite Borda, standard deviation, best and worst season. Mean produces an overall rank; standard deviation produces a consistency rank.</li>
+    <li>Composite Borda and component metrics correlated against win percentage. Lagged season-to-season correlations test year-over-year predictability.</li>
+    <li>Interactive dashboards for metric-by-metric correlation and quality-versus-consistency quadrant views.</li>
+  </ul>
+  <p class="note">Lower Borda scores indicate better performance, so correlations against win percentage are negative by construction.</p>
+
+  <h2>Files</h2>
+  <div class="files">
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/blob/main/MLB_Data.ipynb">MLB_Data.ipynb</a><span>MLB analysis</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/blob/main/NBA_Data.ipynb">NBA_Data.ipynb</a><span>NBA analysis</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/blob/main/NHL_Data.ipynb">NHL_Data.ipynb</a><span>NHL analysis</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/tree/main/NFL%20CSV%20Files%202">NFL CSV Files 2/</a><span>NFL source data</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/tree/main/EPL_Data%202">EPL_Data 2/</a><span>EPL source data</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project/blob/main/Final%20Project%20PPT.pptx">Final Project PPT.pptx</a><span>Slide deck</span></div>
+    <div class="file"><a href="https://github.com/szfoster/SAL_603_Final_Project">Repository</a><span>All files</span></div>
+  </div>
+
+  <h2>Slides</h2>
+  <iframe class="deck" src="Final%20Project%20PPT.pdf" title="Final project slides"></iframe>
+  <p style="font-size:14px;margin-top:10px;"><a href="Final%20Project%20PPT.pdf">Open the PDF directly</a> if the viewer above does not load.</p>
+
+  <footer>
+    Group project, four authors. Repository maintained by
+    <a href="https://github.com/szfoster">szfoster</a>.
+  </footer>
+
+</div>
+</body>
+</html>
